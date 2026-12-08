@@ -60,7 +60,7 @@ class UsersDemo {
         Map<String, Optional<Employee>> empMap = emplist.stream().
                 collect(
                         Collectors.groupingBy(Employee::getDept,
-                                Collectors.reducing(BinaryOperator.maxBy(Comparator.comparing(Employee::getSalary))))
+                                Collectors.maxBy(Comparator.comparing(Employee::getSalary)))
                 );
         System.out.println(empMap);
         //emplist.stream().parallel().forEach(System.out::println);

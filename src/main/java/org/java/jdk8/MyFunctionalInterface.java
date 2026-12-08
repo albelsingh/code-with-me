@@ -52,7 +52,7 @@ class MyFunctionalDemo{
         Set<Integer> item=new HashSet<>();
         list.stream().filter(i->!item.add(i)).sorted().forEach(System.out::print);
         //Using Frequency method
-        list.stream().filter(i->Collections.frequency(list,i)>1).forEach(System.out::println);
+        list.stream().filter(i->Collections.frequency(list,i)>1).forEach(num-> System.out.println("Duplicate number is "+num));
         //
 
     }

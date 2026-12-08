@@ -25,7 +25,8 @@ public class ConsumerDemo {
         cities.add("Goa");
         cities.add("Pune");
 
-        Consumer<String> printConsumer= city-> System.out.println(city);
-        cities.forEach(printConsumer);
+
+        Consumer<String> printConsumer= city-> System.out.println("City :: "+city);
+        cities.forEach(System.out::println);
     }
 }

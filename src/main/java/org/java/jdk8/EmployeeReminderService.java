@@ -48,7 +48,7 @@ public class EmployeeReminderService {
     public static void main(String[] args) throws ExecutionException, InterruptedException {
 
         EmployeeReminderService service=new EmployeeReminderService();
-        //service.sendReminderToEmployee().get();
+        service.sendReminderToEmployee().get();
         Executor executor=Executors.newFixedThreadPool(5);
         CompletableFuture<String> f2=CompletableFuture.supplyAsync(()->"Good ").thenApplyAsync((s)->s+" Morning !!");
         System.out.println(f2.get());

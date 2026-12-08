@@ -17,18 +17,24 @@ public class EvenOddPrintThread implements Runnable{
                 synchronized (object){
                     System.out.println(Thread.currentThread().getName()+" : "+i);
                     i++;
-                    try{
+                    object.notify();
+                    /*try{
                        object.wait();
                     }catch (InterruptedException e){
                         e.printStackTrace();
-                    }
+                    }*/
                 }
             }
             if(i%2 !=0&& Thread.currentThread().getName().equals("odd")){
                 synchronized (object){
                     System.out.println(Thread.currentThread().getName()+" : "+i);
                     i++;
-                    object.notify();
+                    //object.notify();
+                    try {
+                        object.wait();
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
                 }
             }
         }

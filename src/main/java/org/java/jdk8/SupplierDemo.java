@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 public class SupplierDemo {
     /**
      * The Supplier Interface is a part of the java.util.function package.
-     * It represents a function that does not take in any argument but produces
+     * It represents a function that does not take any argument but produces
      * a value of type T. It contains only one method.
      *
      * T get();
